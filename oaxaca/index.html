@@ -9,7 +9,8 @@ h1,h2,h3,p{margin:0}h1,h2,h3,.names{font-family:"Yeseva One",serif;font-weight:4
 button,.btn{font:700 17px/1 Figtree,sans-serif;min-height:52px;padding:0 26px;border-radius:99px;border:0;background:var(--pink);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap}
 button:hover,.btn:hover{background:#8f0d3f}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 #stage{position:relative;height:100svh;overflow:hidden}
-.art{position:absolute;transform-origin:var(--ox) var(--oy);-webkit-mask:linear-gradient(90deg,transparent,#000 var(--e),#000 calc(100% - var(--e)),transparent),linear-gradient(transparent,#000 7%,#000 95%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 var(--e),#000 calc(100% - var(--e)),transparent),linear-gradient(transparent,#000 7%,#000 95%,transparent);mask-composite:intersect}
+.art{position:absolute;transform-origin:0 0}#pan{position:absolute;inset:0;will-change:transform}
+#t1{padding-bottom:58px;background:linear-gradient(var(--paper) 52%,transparent)}#t0{padding-bottom:30px;background:linear-gradient(transparent,var(--paper) 20% 60%,transparent)}
 #party video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill}
 #facade>img{position:absolute;inset:0;width:100%;height:100%;display:block}
 #leaves{position:absolute;left:32.936%;width:33.995%;top:43.34%;height:33.743%;perspective:900px}
@@ -33,12 +34,13 @@ button:hover,.btn:hover{background:#8f0d3f}:focus-visible{outline:3px solid var(
 #know{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 48px;margin-top:clamp(44px,6vw,76px);padding-top:clamp(36px,5vw,56px);border-top:1.5px solid var(--ink)}#know h3{font-size:25px;margin-bottom:6px}#know p{max-width:32em}
 footer{padding:26px 24px 40px;text-align:center;font-size:15px}
 @media(max-width:720px){#days,#know{grid-template-columns:1fr}}
-@media(min-width:900px){.wide .title{text-align:left;left:var(--l);right:auto;width:var(--lw);top:50%!important;transform:translateY(-50%)}.wide .title p{font-size:19px}
-.wide #on{left:var(--r);right:auto;width:var(--lw);bottom:auto;top:50%;transform:translateY(-50%);flex-direction:column;align-items:flex-start}}
+.wide .title{left:clamp(20px,3vw,48px);right:auto;text-align:left;background:var(--paper);padding:26px 32px 28px;border-radius:4px}.wide #t0,.wide #t1{background:var(--paper)}
+.wide #t0{padding-bottom:108px}.wide #t0,.wide #t1{top:auto!important;bottom:clamp(20px,3vw,48px)}.wide #t1{padding-bottom:104px;min-width:360px}.wide .title p{font-size:18px}
+.wide #go,.wide #on{left:calc(clamp(20px,3vw,48px) + 32px);right:auto;top:auto!important;bottom:calc(clamp(20px,3vw,48px) + 28px)}.wide #go{flex-direction:row;gap:8px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body class="shut">
 <main><section id="stage">
-<div class="art" id="party"><video id="vid" src="party.mp4" poster="img/poster.webp" muted loop playsinline preload="auto" aria-label="An ink and watercolor wedding party. A bride in a white suit pulls her groom up onto a long table under a disco ball. Mariachis play, two aunts fight over the bouquet, and a man tries to save a leaning cake."></video></div>
+<div id="pan"><div class="art" id="party"><video id="vid" src="party.mp4" poster="img/poster.webp" muted loop playsinline preload="auto" aria-label="An ink and watercolor wedding party. A bride in a white suit pulls her groom up onto a long table under a disco ball. Mariachis play, two aunts fight over the bouquet, and a man tries to save a leaning cake."></video></div></div>
 <div class="art" id="facade"><div id="leaves"><img id="dl" src="img/dl.webp" alt=""><img id="dr" src="img/dr.webp" alt=""></div><img src="img/fac.webp" alt="White hacienda gate covered in bougainvillea, with tall carved wooden doors"></div>
 <div class="title" id="t0"><p class="names" data-w="names"></p><p>are up to something.</p></div>
 <div id="go"><button id="open">Come in</button><a href="#details" id="skip">Just the details</a></div>
@@ -65,26 +67,29 @@ for(const[h,p]of WEDDING.know){const e=document.createElement('div');e.append(el
 {const T='Save the date: '+WEDDING.names;$('#gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(T)+`&dates=${WEDDING.start}/${WEDDING.end}&location=`+encodeURIComponent(WEDDING.place);
  const txt=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//No Envelopes//EN','BEGIN:VEVENT','UID:'+WEDDING.start+'-sample@noenvelopes','DTSTAMP:20261229T000000Z','DTSTART;VALUE=DATE:'+WEDDING.start,'DTEND;VALUE=DATE:'+WEDDING.end,'SUMMARY:'+T,'LOCATION:'+WEDDING.place.replace(/,/g,'\\,'),'END:VEVENT','END:VCALENDAR',''].join('\r\n'),ib=$('#ics'),file=()=>new Blob([txt],{type:'text/calendar'});
  {ib.hidden=false;ib.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(file());a.download='save-the-date.ics';a.click()}}}
-/* The party sits small behind the doors. Walking in scales the gate and the party together. */
-const Q=.45,DX=.4993,DY=.602,PY=.55;let w,h,aw,ah,ax,ay,done=false;
-const tf=(s,x,y)=>`translate(${x}px,${y}px) scale(${s})`;
-let small,big;
-function lay(){w=st.clientWidth;h=st.clientHeight;const wide=w>=900&&w>h*1.25;st.classList.toggle('wide',wide);const ts=wide?Math.min(w*.062,96):Math.min(w*.108,h*.075,62),head=ts+54;
-  // the whole party fits, with the title in its own space above it
-  ah=wide?h:Math.min(w*16/9,h-head);aw=ah*9/16;ax=(w-aw)/2;ay=wide?0:h-ah;
-  st.style.setProperty('--e',aw<w-2?'9%':'0%');st.style.setProperty('--ts',ts+'px');st.style.setProperty('--l',w*.045+'px');st.style.setProperty('--lw',ax-w*.06+'px');st.style.setProperty('--r',ax+aw+w*.03+'px');
-  for(const e of[party,fac])e.style.cssText=`left:${ax}px;top:${ay}px;width:${aw}px;height:${ah}px;--ox:0px;--oy:0px`;
-  $('#t0').style.top=wide?'':Math.max(16,(ay+ah*.115-ts-40)/2+4)+'px';$('#t1').style.top=wide?'':Math.max(12,(ay+ah*.02-ts-32)/2)+'px';
-  $('#go').style.top=Math.min(ay+ah*.822,h-112)+'px';
-  small=[Q,DX*aw-Q*.5*aw,DY*ah-Q*PY*ah];big=[1/Q,-small[1]/Q,-small[2]/Q];
-  party.style.transform=done?'':tf(...small);if(!done)fac.style.transform=''}
+/* Door and party both fill the screen. Walking in scales them together, so they stay locked. */
+const Q=.45,DX=.4993,DY=.602,pan=$('#pan');let w,h,aw,ah,ax,fy,py,room,done=false,stroll;
+const tf=(s,x,y)=>`translate(${x}px,${y}px) scale(${s})`;let small,big;
+function lay(){w=st.clientWidth;h=st.clientHeight;const wide=w>=720&&w>h*1.05;st.classList.toggle('wide',wide);
+  st.style.setProperty('--ts',(wide?Math.min(w*.04,58):Math.min(w*.108,h*.07,68))+'px');
+  aw=Math.max(w,h*9/16);ah=aw*16/9;ax=(w-aw)/2;room=ah-h;
+  const at=(y,k)=>-Math.max(0,Math.min(room,ah*y-h*k));
+  fy=at(DY,wide?.5:.63);py=wide?at(.245,.36):0;                 // where the door and the party start
+  party.style.cssText=`left:${ax}px;top:${py}px;width:${aw}px;height:${ah}px`;fac.style.cssText=`left:${ax}px;top:${fy}px;width:${aw}px;height:${ah}px`;
+  if(!wide){$('#t0').style.top=Math.max(18,h*.05)+'px';$('#t1').style.top='0';$('#t1').style.paddingTop=Math.max(14,h*.03)+'px';$('#go').style.top=Math.min(fy+ah*.822,h-112)+'px'}else $('#t1').style.paddingTop='';
+  const mid=(fy+ah*DY-py)/ah,PY=wide?.33:.55;                   // which part of the party shows through the door
+  small=[Q,DX*aw-Q*.5*aw,fy-py+DY*ah-Q*PY*ah];const D=py-fy;big=[1/Q,-small[1]/Q,D-(D+small[2])/Q];big.D=D;
+  party.style.transform=done?'':tf(...small);if(done){fac.style.display='none';walk()}}
+/* When the picture is taller than the screen, wander down through the party and back */
+function walk(){if(stroll)stroll.cancel();stroll=null;const down=room+py;if(calm||room<h*.05)return;const t=y=>({transform:`translateY(${y}px)`,easing:'cubic-bezier(.45,0,.55,1)'});
+  const secs=8+Math.min(18,(down-py)/ah*34);stroll=pan.animate([{...t(0),offset:0},{...t(0),offset:.12},{...t(-down),offset:.5},{...t(-down),offset:.58},{...t(-py),offset:.94},{...t(0),offset:1}],{duration:secs*1000,iterations:Infinity})}
 function play(){if(!calm)vid.play().catch(()=>{})}
-function finish(){done=true;document.body.classList.remove('shut');st.classList.add('in','open');fac.style.display='none';party.style.transform='';party.getAnimations().forEach(a=>a.cancel())}
+function finish(){done=true;document.body.classList.remove('shut');st.classList.add('in','open');fac.style.display='none';party.style.transform='';party.getAnimations().forEach(a=>a.cancel());walk()}
 $('#open').onclick=()=>{if(st.classList.contains('open'))return;st.classList.add('open');play();if(calm){finish();return}
   const o={duration:1900,easing:'cubic-bezier(.45,0,.2,1)',fill:'forwards'};$('#dl').animate([{transform:'rotateY(0)'},{transform:'rotateY(100deg)'}],o);$('#dr').animate([{transform:'rotateY(0)'},{transform:'rotateY(-100deg)'}],o);
   const m={duration:2300,delay:1000,easing:'cubic-bezier(.55,0,.25,1)',fill:'forwards'};
   // equal steps of zoom, so the gate and the party stay locked together
-  const A=[],B=[],n=24;for(let i=0;i<=n;i++){const s=Math.pow(1/Q,i/n),k=(s-1)/(1/Q-1),x=big[1]*k,y=big[2]*k;A.push({transform:tf(s,x,y)});B.push({transform:tf(Q*s,x+small[1]*s,y+small[2]*s)})}
+  const A=[],B=[],n=24;for(let i=0;i<=n;i++){const s=Math.pow(1/Q,i/n),k=(s-1)/(1/Q-1),x=big[1]*k,y=big[2]*k;A.push({transform:tf(s,x,y)});B.push({transform:tf(Q*s,x+small[1]*s,y-big.D+s*(big.D+small[2]))})}
   fac.animate(A,m);fac.animate([{opacity:1,offset:0},{opacity:1,offset:.72},{opacity:0,offset:1}],{...m,easing:'linear'});party.animate(B,m).onfinish=finish};
 $('#skip').onclick=e=>{e.preventDefault();play();finish();scrollTo({top:$('#details').offsetTop,behavior:'instant'})};
 const band=$('#band'),sb=$('#snd');sb.onclick=()=>{const on=band.paused;if(on){band.volume=.7;band.play().catch(()=>{})}else band.pause();sb.textContent=on?'Sound off':'Sound on';sb.setAttribute('aria-pressed',on)};
