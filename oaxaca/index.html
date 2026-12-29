@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Animated save the date example: Inés &amp; Sam, Oaxaca | No Envelopes</title><link rel="icon" href="/favicon.png">
+<meta name="description" content="Open the doors on a sample animated save the date: a wedding party in a Oaxaca courtyard, with mariachis, a donkey and a cake in trouble."><link rel="canonical" href="https://noenvelopes.com/oaxaca/"><meta property="og:title" content="Inés &amp; Sam, a sample save the date"><meta property="og:image" content="https://noenvelopes.com/share.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&family=Yeseva+One&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1c1a18;--paper:#fafbf8;--pink:#b51452;--green:#3f5f2a;--brown:#4a2f20;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth;background:var(--paper)}body{margin:0;background:var(--paper);color:var(--ink);font:500 17px/1.55 Figtree,sans-serif}body.shut{overflow:hidden;height:100svh}
+h1,h2,h3,p{margin:0}h1,h2,h3,.names{font-family:"Yeseva One",serif;font-weight:400;line-height:1.05;text-wrap:balance}
+button,.btn{font:700 17px/1 Figtree,sans-serif;min-height:52px;padding:0 26px;border-radius:99px;border:0;background:var(--pink);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap}
+button:hover,.btn:hover{background:#8f0d3f}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#stage{position:relative;height:100svh;overflow:hidden}
+.art{position:absolute;transform-origin:var(--ox) var(--oy);-webkit-mask:linear-gradient(90deg,transparent,#000 var(--e),#000 calc(100% - var(--e)),transparent),linear-gradient(transparent,#000 7%,#000 95%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 var(--e),#000 calc(100% - var(--e)),transparent),linear-gradient(transparent,#000 7%,#000 95%,transparent);mask-composite:intersect}
+#party video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill}
+#facade>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+#leaves{position:absolute;left:32.936%;width:33.995%;top:43.34%;height:33.743%;perspective:900px}
+#leaves img{position:absolute;top:0;width:50.05%;height:100%;display:block}#dl{left:0;transform-origin:0 50%}#dr{right:0;transform-origin:100% 50%}
+.title{position:absolute;text-align:center;left:0;right:0;pointer-events:none}
+#t1 h1{font-size:var(--ts)}#t0 .names{font-size:calc(var(--ts)*1.12)}#t0 p+p,#t1 p{font-size:16px;margin-top:6px}
+#t1 i::before{content:' in ';font-style:normal}.wide #t1 i{display:block;height:0;overflow:hidden}
+#go{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center}
+#go a{color:var(--ink);font-weight:700;font-size:16px;min-height:44px;display:flex;align-items:center;padding:0 14px;text-underline-offset:4px}
+#go button{min-width:150px;min-height:56px;font-size:19px}
+#on{position:absolute;left:0;right:0;bottom:calc(20px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px}
+#snd{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}#snd:hover{background:#ebe9e0}
+#t1,#on{opacity:0;visibility:hidden;transition:opacity .7s}.in #t1,.in #on{opacity:1;visibility:visible}
+#t0,#go{transition:opacity .35s}.open #t0,.open #go{opacity:0;pointer-events:none}
+#details{position:relative;overflow:hidden}
+#details .w{max-width:1040px;margin:auto;padding:clamp(186px,20vw,250px) 24px clamp(60px,8vw,110px);position:relative}
+#sprig{position:absolute;right:0;top:0;width:min(46vw,400px);pointer-events:none}
+#details h2{font-size:clamp(44px,7vw,88px);max-width:9em}.lead{font-size:clamp(19px,2vw,22px);max-width:30em;margin-top:18px}
+.cal{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.cal .b2{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.cal .b2:hover{background:#ebe9e0}
+#days{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:clamp(52px,7vw,90px)}#days h3{font-size:clamp(30px,3vw,40px);color:var(--pink)}#days b{display:block;margin:4px 0 8px}
+#know{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 48px;margin-top:clamp(44px,6vw,76px);padding-top:clamp(36px,5vw,56px);border-top:1.5px solid var(--ink)}#know h3{font-size:25px;margin-bottom:6px}#know p{max-width:32em}
+footer{padding:26px 24px 40px;text-align:center;font-size:15px}
+@media(max-width:720px){#days,#know{grid-template-columns:1fr}}
+@media(min-width:900px){.wide .title{text-align:left;left:var(--l);right:auto;width:var(--lw);top:50%!important;transform:translateY(-50%)}.wide .title p{font-size:19px}
+.wide #on{left:var(--r);right:auto;width:var(--lw);bottom:auto;top:50%;transform:translateY(-50%);flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body class="shut">
+<main><section id="stage">
+<div class="art" id="party"><video id="vid" src="party.mp4" poster="img/poster.webp" muted loop playsinline preload="auto" aria-label="An ink and watercolor wedding party. A bride in a white suit pulls her groom up onto a long table under a disco ball. Mariachis play, two aunts fight over the bouquet, and a man tries to save a leaning cake."></video></div>
+<div class="art" id="facade"><div id="leaves"><img id="dl" src="img/dl.webp" alt=""><img id="dr" src="img/dr.webp" alt=""></div><img src="img/fac.webp" alt="White hacienda gate covered in bougainvillea, with tall carved wooden doors"></div>
+<div class="title" id="t0"><p class="names" data-w="names"></p><p>are up to something.</p></div>
+<div id="go"><button id="open">Come in</button><a href="#details" id="skip">Just the details</a></div>
+<div class="title" id="t1"><h1>Hold the weekend</h1><p><span data-w="dates"></span><i></i><span data-w="place"></span></p></div>
+<div id="on"><a class="btn" href="#details">The details</a><button id="snd" aria-pressed="false">Sound on</button></div>
+</section>
+<section id="details"><img id="sprig" src="img/sprig.webp" alt=""><div class="w">
+<h2>Keep that weekend open.</h2><p class="lead" data-w="lead"></p>
+<div class="cal"><a class="btn" id="gcal" target="_blank" rel="noopener">Add to Google Calendar</a><button class="b2" id="ics" hidden>Apple or Outlook</button></div>
+<div id="days"></div><div id="know"></div></div></section></main>
+<footer>A <a href="/" style="color:inherit">No Envelopes</a> sample. The couple and their plans are made up.</footer>
+<audio id="band" src="band.mp3" loop preload="none"></audio>
+<script>
+/* Everything that changes from couple to couple. The art is party.mp4 and the door pictures in img. */
+const WEDDING={names:'Inés & Sam',place:'Oaxaca, Mexico',dates:'October 15 to 17, 2027',start:'20271015',end:'20271018',
+ lead:"We're getting married in Oaxaca and we want you there. The invitation comes later. For now, block it off.",
+ days:[['Friday','October 15',"Mezcal, tacos and finding out who you're sitting next to."],['Saturday','October 16','The wedding. Then dinner. Then dancing on the table.'],['Sunday','October 17','A very long breakfast. Sunglasses welcome.']],
+ know:[['Getting there','Fly into Oaxaca (OAX), or connect through Mexico City.'],['What to wear','Something you can dance in until 2am.'],['Kids','Yes. They usually outlast us.'],['What we need from you',"Nothing yet. Put it in your calendar and tell us you're excited."]]};
+const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,st=$('#stage'),vid=$('#vid'),party=$('#party'),fac=$('#facade');
+document.querySelectorAll('[data-w]').forEach(e=>e.textContent=WEDDING[e.dataset.w]);
+const el=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e};
+for(const[d,b,p]of WEDDING.days){const e=document.createElement('div');e.append(el('h3',d),el('b',b),el('p',p));$('#days').append(e)}
+for(const[h,p]of WEDDING.know){const e=document.createElement('div');e.append(el('h3',h),el('p',p));$('#know').append(e)}
+{const T='Save the date: '+WEDDING.names;$('#gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(T)+`&dates=${WEDDING.start}/${WEDDING.end}&location=`+encodeURIComponent(WEDDING.place);
+ const txt=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//No Envelopes//EN','BEGIN:VEVENT','UID:'+WEDDING.start+'-sample@noenvelopes','DTSTAMP:20261229T000000Z','DTSTART;VALUE=DATE:'+WEDDING.start,'DTEND;VALUE=DATE:'+WEDDING.end,'SUMMARY:'+T,'LOCATION:'+WEDDING.place.replace(/,/g,'\\,'),'END:VEVENT','END:VCALENDAR',''].join('\r\n'),ib=$('#ics'),file=()=>new Blob([txt],{type:'text/calendar'});
+ {ib.hidden=false;ib.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(file());a.download='save-the-date.ics';a.click()}}}
+/* The party sits small behind the doors. Walking in scales the gate and the party together. */
+const Q=.45,DX=.4993,DY=.602,PY=.55;let w,h,aw,ah,ax,ay,done=false;
+const tf=(s,x,y)=>`translate(${x}px,${y}px) scale(${s})`;
+let small,big;
+function lay(){w=st.clientWidth;h=st.clientHeight;const wide=w>=900&&w>h*1.25;st.classList.toggle('wide',wide);const ts=wide?Math.min(w*.062,96):Math.min(w*.108,h*.075,62),head=ts+54;
+  // the whole party fits, with the title in its own space above it
+  ah=wide?h:Math.min(w*16/9,h-head);aw=ah*9/16;ax=(w-aw)/2;ay=wide?0:h-ah;
+  st.style.setProperty('--e',aw<w-2?'9%':'0%');st.style.setProperty('--ts',ts+'px');st.style.setProperty('--l',w*.045+'px');st.style.setProperty('--lw',ax-w*.06+'px');st.style.setProperty('--r',ax+aw+w*.03+'px');
+  for(const e of[party,fac])e.style.cssText=`left:${ax}px;top:${ay}px;width:${aw}px;height:${ah}px;--ox:0px;--oy:0px`;
+  $('#t0').style.top=wide?'':Math.max(16,(ay+ah*.115-ts-40)/2+4)+'px';$('#t1').style.top=wide?'':Math.max(12,(ay+ah*.02-ts-32)/2)+'px';
+  $('#go').style.top=Math.min(ay+ah*.822,h-112)+'px';
+  small=[Q,DX*aw-Q*.5*aw,DY*ah-Q*PY*ah];big=[1/Q,-small[1]/Q,-small[2]/Q];
+  party.style.transform=done?'':tf(...small);if(!done)fac.style.transform=''}
+function play(){if(!calm)vid.play().catch(()=>{})}
+function finish(){done=true;document.body.classList.remove('shut');st.classList.add('in','open');fac.style.display='none';party.style.transform='';party.getAnimations().forEach(a=>a.cancel())}
+$('#open').onclick=()=>{if(st.classList.contains('open'))return;st.classList.add('open');play();if(calm){finish();return}
+  const o={duration:1900,easing:'cubic-bezier(.45,0,.2,1)',fill:'forwards'};$('#dl').animate([{transform:'rotateY(0)'},{transform:'rotateY(100deg)'}],o);$('#dr').animate([{transform:'rotateY(0)'},{transform:'rotateY(-100deg)'}],o);
+  const m={duration:2300,delay:1000,easing:'cubic-bezier(.55,0,.25,1)',fill:'forwards'};
+  // equal steps of zoom, so the gate and the party stay locked together
+  const A=[],B=[],n=24;for(let i=0;i<=n;i++){const s=Math.pow(1/Q,i/n),k=(s-1)/(1/Q-1),x=big[1]*k,y=big[2]*k;A.push({transform:tf(s,x,y)});B.push({transform:tf(Q*s,x+small[1]*s,y+small[2]*s)})}
+  fac.animate(A,m);fac.animate([{opacity:1,offset:0},{opacity:1,offset:.72},{opacity:0,offset:1}],{...m,easing:'linear'});party.animate(B,m).onfinish=finish};
+$('#skip').onclick=e=>{e.preventDefault();play();finish();scrollTo({top:$('#details').offsetTop,behavior:'instant'})};
+const band=$('#band'),sb=$('#snd');sb.onclick=()=>{const on=band.paused;if(on){band.volume=.7;band.play().catch(()=>{})}else band.pause();sb.textContent=on?'Sound off':'Sound on';sb.setAttribute('aria-pressed',on)};
+new IntersectionObserver(e=>{if(!done)return;e[0].isIntersecting?play():vid.pause()}).observe(st);document.addEventListener('visibilitychange',()=>{if(document.hidden&&!band.paused)sb.click()});
+addEventListener('resize',lay);lay();
+</script></body></html>
