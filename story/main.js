@@ -22,8 +22,8 @@ let SIGN=1;{const h=HAND.s.h[2].flat().map(p=>p[1]),n=HAND.s.g[2].flat().map(p=>
 const load=s=>new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.onerror=()=>r(null);i.src=s});
 let Q,P,MT,DOG,W,H,fh,G,V,cv=$('#cv'),c=cv.getContext('2d'),t=0,S={},END=99;
 function walk(g,im,n,cw,x,time,flip){const i=Math.floor(time*12)%n,s=fh/440*1.0;g.drawImage(im,(i%7)*cw,Math.floor(i/7)*440,cw,440,x-cw*s/2,G-fh+4,cw*s,fh)}
-/* she nods along to her headphones */
-function noor(x){const s=fh/440,b=Math.floor(t*4.6)%2?.016:-.006;c.save();c.translate(x+95*s,G+4);c.rotate(b);c.scale(1,b>0?.992:1);c.drawImage(Q,-95*s,-fh,445*s,fh);c.restore()}
+/* Noor walks: 8 drawings, one and a half steps a second, x is where her body is */
+const NV=()=>fh*.6;function noor(x){const s=fh/440,i=Math.floor(t*12)%8;c.drawImage(Q,(i%4)*445,Math.floor(i/4)*440,445,440,x-95*s,G-fh+4,445*s,fh)}
 /* the meeting: 36 drawings, held on the first until she notices */
 function meet(g,v,sq){const i=v<T.look-T.stop?0:Math.min(35,1+Math.floor((v-(T.look-T.stop))*12)),j=i<35?i:34+Math.floor(v*3)%2,s=fh/440,w=445*s*(1+sq*.08),h=fh*(1-sq*.08);g.drawImage(MT,(j%6)*445,Math.floor(j/6)*440,445,440,W/2-w*.4494,G-h+4,w,h)}
 const DY=()=>Math.min(H-84,G+fh*.17),LW=()=>clamp(fh*.031,7,12);
@@ -52,11 +52,12 @@ function plan(){seed=7;const b=$('#stage').getBoundingClientRect();W=b.width;H=b
 const T={a:0,b:5,m:10,stop:12.1,oh:12.4,look:13.3,heart:16,up:16.8,nm:17.7,ma:20.2,da:21.5,pl:22.8,dog:23.3,end:24.2};
 function frame(){c.setTransform(DPR,0,0,DPR,0,0);c.clearRect(0,0,W,H);
   if(t<T.b){ // one
-    const hold=W*.5,x0=-fh*.4,f=1-seg(t,4.6,5),s=fh/440;S.b1.to(clamp((hold-fh*.17)*seg(t,.2,3)/S.len,0,1)).draw(c,0,G,f);c.globalAlpha=f;noor(hold-95*s);c.globalAlpha=1;S.notes.forEach((n,i)=>{const k=t-.7-i*.8;if(k>0)n.to(seg(k,0,.3)).draw(c,k*fh*.03,-k*fh*.07,(1-seg(k,1.1,1.7))*f)});S.c1.to(seg(t,1.3,3)).draw(c,0,0,1-seg(t,4.4,4.9))}
+    const hold=W*.5,x0=-fh*.4,f=1-seg(t,4.6,5),v=NV(),wx=x0+v*t,cam=Math.max(0,Math.min(wx,x0+v*3.6)-hold),x=wx-cam;S.b1.to(clamp((wx-fh*.2)/S.len,0,1)).draw(c,-cam,G,f);c.globalAlpha=f;noor(x);c.globalAlpha=1;
+    S.notes.forEach((n,i)=>{const k=t-.9-i*.8;if(k>0)n.to(seg(k,0,.3)).draw(c,x-W/2+k*fh*.03,-k*fh*.07,(1-seg(k,1.1,1.7))*f)});S.c1.to(seg(t,1.3,3)).draw(c,0,0,1-seg(t,4.4,4.9))}
   else if(t<T.m){const u=t-T.b,hold=W*.5,x0=W+fh*.4,wx=x0-V*u,s0=x0-V*3.6,cam=Math.min(0,(u<3.6?wx:s0)-hold),x=wx-cam;S.b2.to(clamp((W-wx-fh*.24)/S.len,0,1));S.b2.draw(c,W-cam,G,1-seg(u,4.6,5));c.globalAlpha=1-seg(u,4.6,5);walk(c,P,33,340,x,t);c.globalAlpha=1;S.c2.to(seg(u,1.3,3)).draw(c,0,0,1-seg(u,4.4,4.9))}
-  else{const u=t-T.m,d=T.stop-T.m,k=clamp(u/d,0,1),r=V*d,xq=S.xq-r*(1-k),xp=S.xp+r*(1-k);const fq=seg(u,0,.9),fp=(W+20-xp-fh*.34)/(W+20-S.xp-fh*.34);
+  else{const u=t-T.m,d=T.stop-T.m,k=clamp(u/d,0,1),r=V*d,xq=S.xq-NV()*d*(1-k),xp=S.xp+r*(1-k);const fq=(xq-fh*.24+20)/(S.xq-fh*.24+20),fp=(W+20-xp-fh*.34)/(W+20-S.xp-fh*.34);
     S.m1.to(clamp(fq,0,1)).draw(c);S.m2.to(clamp(fp,0,1)).draw(c);const f3=1-seg(t,T.up,T.up+.4);
-    if(k<1){c.globalAlpha=seg(u,0,.3);noor(W/2-445*fh/440*.4494);walk(c,P,33,340,xp,t);c.globalAlpha=1}
+    if(k<1){c.globalAlpha=seg(u,0,.3);noor(xq);walk(c,P,33,340,xp,t);c.globalAlpha=1}
     else{const v=t-T.stop,sq=v<.5?Math.sin(v/.5*Math.PI*2)*(1-v/.5):0;meet(c,v,sq)}
     S.sp.to(seg(t,T.stop+.1,T.stop+.4)).draw(c,0,0,1-seg(t,T.heart-.3,T.heart));S.c3.to(seg(t,T.oh,T.oh+.8)).draw(c,0,0,f3);
     if(t>T.heart)S.heart.to(seg(t,T.heart,T.heart+.8)).draw(c,0,Math.sin(t*3)*1.5);
@@ -78,4 +79,4 @@ function heads(){document.querySelectorAll('.hw').forEach(e=>{const s=e.dataset.
  if(window.claude&&claude.use)claude.use('downloads').then(d=>{if(!d)return;ib.hidden=false;ib.onclick=async()=>{try{await d.save({filename:'save-the-date.ics',data:file()})}catch(e){}}}).catch(()=>{});
  else{ib.hidden=false;ib.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(file());a.download='save-the-date.ics';a.click()}}}
 let rw,rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(()=>{const b=$('#stage').getBoundingClientRect();if(Math.abs(b.width-W)<1&&Math.abs(b.height-H)<2)return;restart(t>T.stop?30:0);heads()},200)});
-Promise.all(['noor.webp','p.webp','meet.webp','dog.webp'].map(load)).then(a=>{[Q,P,MT,DOG]=a;heads();restart(calm?30:0);requestAnimationFrame(n=>{last=n;tick(n+16)})});
+Promise.all(['nwalk.webp','p.webp','meet.webp','dog.webp'].map(load)).then(a=>{[Q,P,MT,DOG]=a;heads();restart(calm?30:0);requestAnimationFrame(n=>{last=n;tick(n+16)})});
