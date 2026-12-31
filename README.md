@@ -4,7 +4,6 @@ No Envelopes landing page. A plain static site on GitHub Pages, set up the same 
 
 - `index.html`: the home page
 - `parade.js` and `img/walk/`: the couples and the dog walking across the top
-- `story/`: the Noor and Elle sample. Names, date, city and captions are in one block in `story/index.html`
 - `site-config.js`: sign-up form key, Meta pixel ID, Google Analytics ID
 - `share.png`, `favicon.png`, `apple-touch-icon.png`: link preview and icons
 
