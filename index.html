@@ -138,7 +138,10 @@ h1{justify-content:flex-start;padding-left:4.5%;font-size:min(27vw,14.2svh)}
 .ex .go{border-radius:99px;align-self:stretch;margin-top:18px;min-height:54px;display:flex;align-items:center;justify-content:center;background:#e4f56a;color:#17110f;font-weight:700}
 @media(min-width:821px){.ex{padding-inline:36px}.ex a{height:min(44vw,84svh);padding:30px 34px 34px}.ex .nm{font-size:min(22vw,42svh);margin-block:auto 0}.ex .go{align-self:center;padding:0 40px;margin-top:26px}}
 </style>
-<section class="ex" id="example"><a href="/inez-and-theo/"><img loading="lazy" src="ph/alley-big.webp" alt=""><span class="lb">See a sample save the date</span><span class="nm">Inez &amp; Theo</span><span class="go">Open it</span></a></section>
+<section class="ex" id="example"><a href="/inez-and-theo/" data-t="Inez and Theo, a sample save the date"><img loading="lazy" src="ph/alley-big.webp" alt=""><span class="lb">See a sample save the date</span><span class="nm">Inez &amp; Theo</span><span class="go">Open it</span></a>
+<a class="rj" href="/romy-and-jules/" data-t="Romy and Jules, a sample invite" aria-label="Open the sample invite for Romy and Jules"><img loading="lazy" src="ph/romy.webp" alt=""><span class="lb">Or a sample invite</span><span class="go">Open it</span></a></section>
+<style>.ex{display:grid;gap:14px}.ex a,.ex a:hover{height:auto;aspect-ratio:1/1.1;container-type:inline-size}.ex .nm{font-size:24.6cqw}.ex .rj{background:#ffb9cc;color:#1c0d09}.ex .rj img{height:auto;aspect-ratio:1/1.1}@media(max-width:820px){.ex .rj,.ex .rj:hover{aspect-ratio:1/1.24}}.ex .rj .go{background:#d9301a;color:#fff;margin-top:auto}
+@media(min-width:821px){.ex{grid-template-columns:1fr 1fr;gap:20px}.ex a{padding:26px 28px 28px}}</style>
 <style>
 #ov{border:0;border-radius:22px;padding:0;margin:auto;width:min(92vw,164svh);max-width:none;height:min(88svh,60vw);max-height:none;background:#17110f;color:#f6f1e6;overflow:hidden}#ov[open]{display:flex;flex-direction:column}#ov::backdrop{background:#0b0706d9}
 #ov div{display:flex;justify-content:space-between;align-items:center;flex:none;padding:0 6px 0 18px;font-size:14px;font-weight:600}#ov a{color:#e4f56a;font-weight:700;margin-left:auto;padding:0 14px;min-height:48px;display:flex;align-items:center;text-decoration:none}#ov button{width:48px;height:48px;border:0;background:none;font:400 32px/1 var(--h);cursor:pointer}
@@ -149,7 +152,7 @@ h1{justify-content:flex-start;padding-left:4.5%;font-size:min(27vw,14.2svh)}
 <script>{
 const o=document.getElementById('ov'),R=document.documentElement;let want=false;
 if(o.showModal){
-document.querySelector('.ex a').addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();want=false;const n=document.createElement('iframe');n.title='Inez and Theo, a sample save the date';n.src='/inez-and-theo/?overlay';o.querySelector('iframe').replaceWith(n);o.showModal();R.classList.add('lk');history.pushState({ov:1},'')});
+document.querySelectorAll('.ex a').forEach(k=>k.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();want=false;const n=document.createElement('iframe');n.title=k.dataset.t;o.setAttribute('aria-label',k.dataset.t);n.src=k.getAttribute('href')+'?overlay';o.querySelector('iframe').replaceWith(n);o.showModal();R.classList.add('lk');history.pushState({ov:1},'')}));
 const shut=()=>o.open&&o.close();
 o.addEventListener('close',()=>{R.classList.remove('lk');o.querySelector('iframe').replaceWith(document.createElement('iframe'));if(history.state&&history.state.ov)history.back();if(want)setTimeout(()=>{document.getElementById('want').scrollIntoView();document.getElementById('e2').focus({preventScroll:true})},120)});
 o.querySelector('button').onclick=shut;o.querySelector('a').onclick=e=>{e.preventDefault();want=true;shut()};
