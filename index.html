@@ -208,12 +208,12 @@ footer{margin-top:var(--gap);padding-bottom:34px}footer img{width:min(100%,860px
 // Sign-ups are emailed through Web3Forms. The key is in site-config.js.
 const CFG=window.SITE_CONFIG||{};
 document.querySelector('#bar .r').onclick=e=>{e.preventDefault();scrollTo({top:0});document.querySelector('#e1').focus({preventScroll:true})};
-const wire=f=>f.addEventListener('submit',async ev=>{ev.preventDefault();const i=f.querySelector('input'),m=f.querySelector('.msg'),v=i.value.trim(),loop=!!(ev.submitter&&ev.submitter.value==='loop');
+const wire=f=>{let pick='';f.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>pick=b.value));return f.addEventListener('submit',async ev=>{ev.preventDefault();const i=f.querySelector('input'),m=f.querySelector('.msg'),v=i.value.trim(),loop=pick==='loop';
  if(!/^\S+@\S+\.\S+$/.test(v)){m.textContent='That email needs a second look.';i.focus();return}
  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:CFG.FORM_ACCESS_KEY,subject:'New No Envelopes signup: '+(loop?'keep me in the loop':'I want one'),interest:loop?'Keep me in the loop':'I want one',from_name:'No Envelopes',email:v,source:'noenvelopes.com',botcheck:f.elements.botcheck.checked})}),d=await r.json();if(!r.ok||d.success!==true)throw 0;
   if(typeof fbq==='function')fbq('track','Lead');if(typeof gtag==='function')gtag('event','sign_up');
   f.reset();f.classList.add('done');m.innerHTML=loop?'<b>You\'re in the loop.</b> We\'ll write when we go live.':'<b>You\'re on the list.</b> We\'ll write when the first ones are ready.'
- }catch{m.textContent="That didn't go through. Try once more."}});document.querySelectorAll('.join').forEach(wire);
+ }catch{m.textContent="That didn't go through. Try once more."}})};document.querySelectorAll('.join').forEach(wire);
 }
 </script>
 </body></html>
