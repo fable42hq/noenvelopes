@@ -28,7 +28,8 @@ const NV=()=>fh*.6;function noor(x){const s=fh/440,i=Math.floor(t*12)%8;c.drawIm
 function meet(g,v,sq){const i=v<T.look-T.stop?0:Math.min(35,1+Math.floor((v-(T.look-T.stop))*12)),j=i<35?i:34+Math.floor(v*3)%2,s=fh/440,w=445*s*(1+sq*.08),h=fh*(1-sq*.08);g.drawImage(MT,(j%6)*445,Math.floor(j/6)*440,445,440,W/2-w*.4494,G-h+4,w,h)}
 const DY=()=>Math.min(H-84,G+fh*.17),LW=()=>clamp(fh*.031,7,12);
 /* ---- lay out the whole story for this screen ---- */
-function plan(){seed=7;const b=$('#stage').getBoundingClientRect();W=b.width;H=b.height;cv.width=W*DPR;cv.height=H*DPR;fh=Math.min(H*.42,W*.74,430);G=H-Math.max(104,H*.135);V=fh*.74;const w=LW(),top=G-fh;S={};
+const EMB=new URLSearchParams(location.search).has('e');document.documentElement.classList.toggle('emb',EMB);
+function plan(){seed=7;const b=$('#stage').getBoundingClientRect();W=b.width;H=b.height;cv.width=W*DPR;cv.height=H*DPR;fh=Math.min(H*(EMB?.31:.42),W*.74,430);G=H-(EMB?212:Math.max(104,H*.135));V=fh*.74;const w=LW(),top=G-fh;S={};
   const cap=(s,y)=>{const z=Math.min((W-56)/wide(s,1),fh*.15);return new Line(write(s,W/2,y,z),clamp(z*.17,4.5,8),INK)};
   const cy=Math.max(H*.19,top*.52);S.c1=cap(WEDDING.says[0],cy);S.c2=cap(WEDDING.says[1],cy);S.c3=new Line(write(WEDDING.says[2],W/2,top*.72,Math.min(fh*.3,W*.2)),w*.95,INK);
   // her line bounces
@@ -65,7 +66,7 @@ function frame(){c.setTransform(DPR,0,0,DPR,0,0);c.clearRect(0,0,W,H);
     if(t>T.nm)S.nm.to(seg(t,T.nm,T.ma-.1)).draw(c);if(t>T.ma)S.ma.to(seg(t,T.ma,T.da-.1)).draw(c);if(t>T.da)S.da.to(seg(t,T.da,T.pl-.1)).draw(c);if(t>T.pl)S.pl.to(seg(t,T.pl,T.pl+1.3)).draw(c);
     if(t>T.dog&&DOG){const q=ease(seg(t,T.dog,T.dog+1.9)),x=lerp(-S.dw,S.dx,q),mv=q<1,y=DY(),i=mv?Math.floor((t-T.dog)*14)%20:3;c.drawImage(DOG,(i%6)*640,Math.floor(i/6)*247,640,247,x-S.dw/2,y-S.dh,S.dw,S.dh);
       const b=$('#dog');if(q>=1&&!b.classList.contains('on')){b.classList.add('on');b.style.cssText=`left:${x-S.dw/2}px;top:${DY()-S.dh}px;width:${S.dw}px;height:${S.dh}px`}}
-    if(t>T.end){$('#end').classList.add('on');$('#skip').hidden=true}}}
+    if(t>T.end){if(!S.told){S.told=1;if(parent!==self)parent.postMessage('story-end',location.origin)}$('#end').classList.add('on');$('#skip').hidden=true}}}
 let last=0;function tick(n){requestAnimationFrame(tick);const dt=Math.min(n-last,60)/1000;if(n-last<15)return;last=n;if(calm||document.hidden||scrollY>innerHeight*.8)return;t+=dt;frame()}
 function restart(at=0){plan();t=at;$('#end').classList.remove('on');$('#skip').hidden=false;$('#dog').classList.remove('on');frame()}
 $('#again').onclick=()=>restart(0);$('#dog').onclick=()=>$('#details').scrollIntoView();
