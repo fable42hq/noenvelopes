@@ -132,14 +132,13 @@ h1{justify-content:flex-start;padding-left:4.5%;font-size:min(27vw,14.2svh)}
 <section class="pty"><figure class="x1"><img loading="lazy" src="ph/spin.webp" alt="" style="object-position:50% 30%"></figure><figure class="x2"><img loading="lazy" src="ph/swirl.webp" alt="" style="object-position:50% 40%"></figure><figure class="x3"><img loading="lazy" src="ph/lawn.webp" alt="" style="object-position:45% 42%"></figure><h2>The party<br>starts when<br>they open it</h2></section>
 <script>{const p=document.querySelector('.pty');if('IntersectionObserver'in window){document.documentElement.classList.add('io');new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){p.classList.add('in');o.disconnect()}},{threshold:.3}).observe(p)}}</script>
 <style>
-.ex{padding:clamp(56px,7vw,110px) 18px 0;position:relative}.ex h2{font:400 21.6vw/.86 "Stint Ultra Condensed",serif;letter-spacing:.005em;text-transform:uppercase}.ex .in2{font:400 clamp(25px,2.6vw,38px)/1.15 var(--i);letter-spacing:-.015em;margin:18px 0 24px;max-width:17em;text-wrap:balance}
-.ex .fr{position:relative;display:block;height:min(78svh,158vw);border:1px solid var(--k);background:#f4f0e8;overflow:hidden}.ex iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
-.ex .open{display:flex;align-items:center;justify-content:center;min-height:56px;background:var(--k);color:var(--c);font-weight:700;text-decoration:none;margin-top:12px}.ex .open:hover{background:#e4f56a;color:var(--k)}
-@media(min-width:821px){.ex{padding-inline:36px}.ex .hd{display:grid;grid-template-columns:auto 1fr;gap:0 5vw;align-items:end;margin-bottom:34px}.ex h2{font-size:13.4vw}.ex .in2{margin:0 0 .6vw}.ex .fr{height:auto;aspect-ratio:16/9;max-height:86svh;width:100%}.ex .open{width:max-content;padding:0 34px;margin-top:20px}}
+.ex{padding:clamp(40px,5vw,80px) 18px 0}.ex a{position:relative;display:flex;flex-direction:column;justify-content:space-between;height:104vw;padding:18px;overflow:hidden;background:#120b09;color:#fff;text-decoration:none}
+.ex img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 38%;transition:scale 1.2s}.ex a:hover img{scale:1.05}.ex span{position:relative}
+.ex .lb{font:italic 400 clamp(22px,2vw,30px)/1.1 var(--i)}.ex .nm{font:400 22.4vw/.8 "Stint Ultra Condensed",serif;text-transform:uppercase;white-space:nowrap;text-align:center;margin-top:auto}
+.ex .go{align-self:stretch;margin-top:18px;min-height:54px;display:flex;align-items:center;justify-content:center;background:#e4f56a;color:#17110f;font-weight:700}
+@media(min-width:821px){.ex{padding-inline:36px}.ex a{height:min(44vw,84svh);padding:30px 34px 34px}.ex .nm{font-size:min(22vw,42svh);margin-block:auto 0}.ex .go{align-self:center;padding:0 40px;margin-top:26px}}
 </style>
-<section class="ex" id="example"><div class="hd"><h2>Meet Inez<br>&amp; Theo</h2><p class="in2">Our sample couple. Their photos, their story, their date. Yours won't look like theirs.</p></div>
-<a class="fr" href="/inez-and-theo/" tabindex="-1" aria-hidden="true"><iframe loading="lazy" src="/inez-and-theo/?preview" title="Sample save the date for Inez and Theo" tabindex="-1"></iframe></a>
-<a class="open" href="/inez-and-theo/">Open their save the date</a></section>
+<section class="ex" id="example"><a href="/inez-and-theo/"><img loading="lazy" src="ph/alley-big.webp" alt=""><span class="lb">See a sample save the date</span><span class="nm">Inez &amp; Theo</span><span class="go">Open it</span></a></section>
 
 
 
