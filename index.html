@@ -67,6 +67,13 @@ footer{margin-top:clamp(60px,8vw,110px)}footer img{width:min(100%,1300px);margin
 .say.b{left:0;right:0;top:calc(50% - .55em);font:italic 400 clamp(56px,17vw,116px)/1 var(--i);letter-spacing:-.03em;opacity:0;animation:pop .4s 7.9s cubic-bezier(.2,1.4,.4,1) forwards}
 @keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}@keyframes out{to{opacity:0}}@keyframes gone{to{opacity:0;transform:scale(.94)}}@keyframes sink{to{translate:0 190%}}@keyframes flap{0%{transform:scaleY(1);z-index:3}50%{transform:scaleY(0)}100%{transform:scaleY(-.95);z-index:0}}@keyframes rise{0%{transform:none}100%{transform:translateY(-29%)}}@keyframes open{to{clip-path:inset(0)}}@keyframes wipe{to{clip-path:inset(-30% -5% -30% -5%)}}
 .msg.deal2{font-size:17px;line-height:1.4;min-height:0}.msg.deal2 b{font-weight:800}
+/* one rhythm between sections: --gap */
+:root{--gap:clamp(56px,7vw,96px)}
+#crowd{margin:clamp(-14px,-1vw,-6px) 0 0}
+#faq{padding-block:var(--gap) 0}#faq .g{display:block;max-width:860px;margin-inline:auto}#faq h2{font-size:clamp(38px,4.6vw,64px);margin-bottom:clamp(24px,2.6vw,36px)}
+footer{margin-top:var(--gap);padding-bottom:34px}footer img{width:min(100%,860px)}footer p{margin-top:14px}.foot{margin-top:6px}
+@media(max-width:820px){.not{height:min(46svh,470px)}.hero .g{gap:20px}}
+@media(min-width:821px){.hero{padding-top:clamp(28px,3vw,52px)}.not{height:min(54svh,500px)}}
 @media(prefers-reduced-motion:reduce){.post,.mk{display:none}.say.b{opacity:1}}
 </style>
 <section id="faq" class="in"><div class="g"><h2>Fair questions.</h2><div>
