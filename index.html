@@ -127,9 +127,20 @@ h1{justify-content:flex-start;padding-left:4.5%;font-size:min(27vw,14.2svh)}
 .io .pty figure{opacity:0}.io .pty.in figure{animation:cut .01s .15s forwards}.io .pty.in .x2{animation-delay:.6s}.io .pty.in .x3{animation-delay:1.05s}.pty.in img{animation:zoom 14s linear both}
 @media(min-width:821px){.pty{height:60vw;margin-top:0}.pty h2{left:36px;top:5vw;font-size:13.4vw}.pty .x1{width:36%;top:5vw;height:44vw}.pty .x2{left:42%;width:28%;top:40.5vw;height:16vw}.pty .x3{right:9%;width:18%;top:44vw;height:13vw}}
 @media(prefers-reduced-motion:reduce){.pty figure{opacity:1!important}}
+@media(max-width:820px){.pty{height:calc(147vw + 60px)}.pty .x1{top:calc(44px + 61vw)}.pty .x2{top:calc(44px + 85vw)}.pty .x3{top:calc(44px + 119vw)}}
 </style>
-<section class="pty"><figure class="x1"><img loading="lazy" src="ph/back.webp" alt="" style="object-position:50% 28%"></figure><figure class="x2"><img loading="lazy" src="ph/swirl.webp" alt="" style="object-position:50% 40%"></figure><figure class="x3"><img loading="lazy" src="ph/lawn.webp" alt="" style="object-position:45% 42%"></figure><h2>The party<br>starts when<br>they open it</h2></section>
+<section class="pty"><figure class="x1"><img loading="lazy" src="ph/spin.webp" alt="" style="object-position:50% 30%"></figure><figure class="x2"><img loading="lazy" src="ph/swirl.webp" alt="" style="object-position:50% 40%"></figure><figure class="x3"><img loading="lazy" src="ph/lawn.webp" alt="" style="object-position:45% 42%"></figure><h2>The party<br>starts when<br>they open it</h2></section>
 <script>{const p=document.querySelector('.pty');if('IntersectionObserver'in window){document.documentElement.classList.add('io');new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){p.classList.add('in');o.disconnect()}},{threshold:.3}).observe(p)}}</script>
+<style>
+.ex{padding:clamp(56px,7vw,110px) 18px 0;position:relative}.ex h2{font:400 21.6vw/.86 "Stint Ultra Condensed",serif;letter-spacing:.005em;text-transform:uppercase}.ex .in2{font:400 clamp(25px,2.6vw,38px)/1.15 var(--i);letter-spacing:-.015em;margin:18px 0 24px;max-width:17em;text-wrap:balance}
+.ex .fr{position:relative;display:block;height:min(78svh,158vw);border:1px solid var(--k);background:#f4f0e8;overflow:hidden}.ex iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.ex .open{display:flex;align-items:center;justify-content:center;min-height:56px;background:var(--k);color:var(--c);font-weight:700;text-decoration:none;margin-top:12px}.ex .open:hover{background:#e4f56a;color:var(--k)}
+@media(min-width:821px){.ex{padding-inline:36px}.ex .hd{display:grid;grid-template-columns:auto 1fr;gap:0 5vw;align-items:end;margin-bottom:34px}.ex h2{font-size:13.4vw}.ex .in2{margin:0 0 .6vw}.ex .fr{height:auto;aspect-ratio:16/9;max-height:86svh;width:100%}.ex .open{width:max-content;padding:0 34px;margin-top:20px}}
+</style>
+<section class="ex" id="example"><div class="hd"><h2>Meet Inez<br>&amp; Theo</h2><p class="in2">Our sample couple. Their photos, their story, their date. Yours won't look like theirs.</p></div>
+<a class="fr" href="/inez-and-theo/" tabindex="-1" aria-hidden="true"><iframe loading="lazy" src="/inez-and-theo/?preview" title="Sample save the date for Inez and Theo" tabindex="-1"></iframe></a>
+<a class="open" href="/inez-and-theo/">Open their save the date</a></section>
+
 
 
 <style>
@@ -172,7 +183,7 @@ footer{margin-top:var(--gap);padding-bottom:34px}footer img{width:min(100%,860px
 .want{text-align:center;padding:0 18px 20px}.want h2{font:400 clamp(96px,27vw,250px)/.86 "Stint Ultra Condensed",serif;letter-spacing:.005em;text-transform:uppercase}.want .off{font:400 clamp(25px,2.6vw,36px)/1.15 var(--i);letter-spacing:-.015em;margin:20px auto 22px;max-width:15em;text-wrap:balance}.want form{margin:auto}.want .row button{background:var(--k);color:var(--c)}
 #faq{padding-bottom:clamp(70px,8vw,120px)}footer{margin-top:clamp(40px,5vw,70px)}
 </style>
-<section class="want"><h2>Want one?</h2><p class="off">First 10 couples get fully custom designs for $100.</p><form class="join" novalidate><div class="row"><label class="sr" for="e2">Email</label><input id="e2" type="email" autocomplete="email" placeholder="you@email.com"><button type="submit">I want one</button></div><label class="hp" aria-hidden="true">Leave this empty<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label><p class="msg deal2" role="status">Launching February 2027.</p></form></section>
+<section class="want" id="want"><h2>Want one?</h2><p class="off">First 10 couples get fully custom designs for $100.</p><form class="join" novalidate><div class="row"><label class="sr" for="e2">Email</label><input id="e2" type="email" autocomplete="email" placeholder="you@email.com"><button type="submit">I want one</button></div><label class="hp" aria-hidden="true">Leave this empty<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label><p class="msg deal2" role="status">Launching February 2027.</p></form></section>
 <footer class="in"><svg class="flily" viewBox="0 0 2017 4031" aria-hidden="true"><use href="#lp"/></svg><p class="foot"><a href="https://www.instagram.com/noenvelopes/" rel="noopener">@noenvelopes</a><a href="/privacy.html">Privacy</a></p></footer>
 
 <script src="site-config.js"></script>
