@@ -63,16 +63,17 @@ h1,h2{font:400 1em/.74 var(--d);text-transform:uppercase;font-weight:400}.s{font
 #dat h2{flex-direction:column;align-items:center;font-size:min(92cqw,33cqh);line-height:.76;top:18px;gap:.05em}#dat h2 i{display:none}#dat .f{left:18px;right:18px;bottom:22px;gap:9px}#dat .f .m{width:100%;text-align:center}#dat .f button{flex:1;padding:0 10px}}
 @media(prefers-reduced-motion:reduce){.t,.a{opacity:1!important;animation:none!important}.t::before{animation:none!important}}
 </style><style>
+.sw{display:none}@media(max-width:700px){.sw{display:block;position:absolute;left:18px;top:64cqh}}
 #ne{position:fixed;z-index:9;left:0;right:0;top:0;height:44px;background:var(--k);color:var(--c);display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:14px}#ne a{color:inherit;text-decoration:none;display:flex;align-items:center;height:44px}#ne .g{color:var(--n);font-weight:700}
 body{padding-top:44px}#tr{height:calc(100dvh - 44px)}
-.pv{padding:0}.pv #tr{height:100dvh;scroll-snap-type:none;overflow:hidden}.pv #ne,.pv #nav{display:none}
-</style></head><body><div id="ne"><a href="/">No Envelopes sample</a><a class="g" href="/#want">I want one</a></div><script>if(/preview/.test(location.search))document.body.classList.add('pv')</script>
+.pv{padding:0}.pv #tr{height:100dvh}.pv #ne{display:none}
+</style></head><body><div id="ne"><a href="/">No Envelopes sample</a><a class="g" href="/#want">I want one</a></div><script>if(/overlay/.test(location.search))document.body.classList.add('pv')</script>
 <main id="tr" tabindex="0" aria-label="Save the date, four pages">
 <section id="cov" aria-label="Cover"><h1 class="a" style="--t:.15s">Inez &amp; Theo</h1>
 <div class="t p1" style="--t:.7s;left:0;top:32%;width:36%;height:68%;--b:var(--back);--y:30%"></div>
 <div class="t p2" style="--t:1.3s;left:39%;top:42%;width:22%;height:26%;--b:var(--hands);--x:66%;--y:62%;--g:1;--l:1.25"></div>
 <div class="t p3" style="--t:1.9s;left:64%;top:42%;width:36%;height:58%;--b:var(--dancers);--y:45%"></div>
-<div class="w a" style="--t:2.4s"><span class="m">Save the date</span><b>9.18.27</b><span class="m">Lisbon</span></div></section>
+<div class="w a" style="--t:2.4s"><span class="m">Save the date</span><b>9.18.27</b><span class="m">Lisbon</span></div><span class="m a sw" style="--t:2.6s">Swipe &rarr;</span></section>
 
 <section id="sto" aria-label="How it started"><div class="t p1" style="--t:0s;left:0;top:0;width:50%;height:100%;--b:var(--martini);--y:66%"></div><div class="t p2" style="--t:1.4s;left:35%;top:64%;width:16.5%;height:36%;--b:var(--bloom);--x:34%;--y:46%"></div>
 <div class="pg"><h2 class="a" style="--t:.4s">How it<br>started</h2><p class="s a" style="--t:.9s">Theo spilled a martini on Inez at a party neither of them was invited to. She kept his jacket. Six years later he asked for it back, and asked her something else too.</p></div></section>
@@ -92,9 +93,5 @@ addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.pre
 tr.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;e.preventDefault();const t=Date.now();if(t-lock<800||Math.abs(e.deltaY)<12)return;lock=t;go(n+Math.sign(e.deltaY))},{passive:false});
 const [cal,wr]=document.querySelectorAll('#dat .f button');cal.onclick=()=>cal.textContent='Sample only';wr.onclick=()=>wr.textContent='Sample only';
 
-if(document.body.classList.contains('pv')){document.querySelectorAll('button').forEach(b=>b.tabIndex=-1);tr.tabIndex=-1;
- let i=0,vis=false;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(document.body);
- const jump=k=>{S.forEach((s,j)=>{if(j!=k)s.classList.remove('on')});tr.scrollTo({left:k*tr.clientWidth,behavior:'instant'})};
- addEventListener('resize',()=>jump(i));
- if(!calm)setInterval(()=>{if(vis&&!document.hidden)jump(i=(i+1)%S.length)},4200)}
+if(document.body.classList.contains('pv')){tr.focus({preventScroll:true});addEventListener('keydown',e=>{if(e.key=='Escape')parent.postMessage('close-sample',location.origin)})}
 }</script></body></html>
