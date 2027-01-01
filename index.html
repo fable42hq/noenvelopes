@@ -213,12 +213,18 @@ footer{margin-top:var(--gap);padding-bottom:34px}footer img{width:min(100%,860px
 <script>
 {
 // Sign-ups are emailed through Web3Forms. The key is in site-config.js.
-const CFG=window.SITE_CONFIG||{};
+const CFG=window.SITE_CONFIG||{},hit=(n,p)=>{if(typeof gtag==='function')gtag('event',n,p||{})};
+// What people do: which sections they reach, which samples they open, whether they touch the form
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){seen.unobserve(e.target);hit('saw_'+e.target.dataset.hit)}}),{threshold:0,rootMargin:'0px 0px -35% 0px'});
+for(const [q,n] of [['#example','samples'],['#faq','faq'],['#want','last_form']]){const e=document.querySelector(q);if(e){e.dataset.hit=n;seen.observe(e)}}
+document.querySelectorAll('.ex a').forEach(a=>{const n=a.getAttribute('href').replace(/\//g,'');a.addEventListener('click',()=>hit('open_sample',{sample:n}))});
+document.querySelector('#ov a').addEventListener('click',()=>hit('sample_want_one'));
+document.querySelectorAll('.join input[type=email]').forEach(i=>i.addEventListener('input',()=>hit('typed_email'),{once:true}));
 document.querySelector('#bar .r').onclick=e=>{e.preventDefault();scrollTo({top:0});document.querySelector('#e1').focus({preventScroll:true})};
 const wire=f=>{let pick='';f.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>pick=b.value));return f.addEventListener('submit',async ev=>{ev.preventDefault();const i=f.querySelector('input'),m=f.querySelector('.msg'),v=i.value.trim(),loop=pick==='loop';
  if(!/^\S+@\S+\.\S+$/.test(v)){m.textContent='That email needs a second look.';i.focus();return}
  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:CFG.FORM_ACCESS_KEY,subject:'New No Envelopes signup: '+(loop?'keep me in the loop':'I want one'),interest:loop?'Keep me in the loop':'I want one',from_name:'No Envelopes',email:v,source:'noenvelopes.com',botcheck:f.elements.botcheck.checked})}),d=await r.json();if(!r.ok||d.success!==true)throw 0;
-  if(typeof fbq==='function')fbq('track','Lead');if(typeof gtag==='function')gtag('event','sign_up');
+  if(typeof fbq==='function')fbq('track','Lead');hit('sign_up',{method:loop?'loop':'want'});
   f.reset();f.classList.add('done');m.innerHTML=loop?'<b>You\'re in the loop.</b> We\'ll write when we go live.':'<b>You\'re on the list.</b> We\'ll write when the first ones are ready.'
  }catch{m.textContent="That didn't go through. Try once more."}})};document.querySelectorAll('.join').forEach(wire);
 }
